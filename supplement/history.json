@@ -1,0 +1,52 @@
+[
+  {
+    "history": 4,
+    "id": "cell54",
+    "manifest_sha256": "6acf4c2f745eb27562082778b3b8ad2335af0cf22ab5019072c4ca618221ea6f",
+    "method": "grid",
+    "p": 7,
+    "packed_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+    "potential_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+    "prices_sha256": "172ab4574689a08ab5648bffbce098c7cd4043e9f38bb43bbdb15c4e67bb6892",
+    "q": 25,
+    "relation": ">",
+    "rows": 2129858,
+    "width": 5
+  },
+  {
+    "evidence": {
+      "lean/cell/Bound6.lean": "1d8356ebb095e6c1143e5fc0ccd3511a5d3968ede5bd863e825b61bf077349ac",
+      "lean/cell/evidence/proof6.json": "c547cba6a755c91307e0e317e22a3d148d75dfcb3741c3aeb839fd00a4a603d1",
+      "lean/cell/evidence/review.txt": "f7e5db53273a5bbe9e87bd2bbedc1ce9c5460af82f43640b7fe46ebc9a14b596",
+      "search/results/rational65b.json": "db7c4471b9c68e9746c0ec7a19692ce87b7226270f973436cdd6c2bdcacac09d",
+      "search/results/rect65b.json": "d326957fafa91c0d8315385d75c2eda2b7c402ffec0a87c3e464318a8f872f76"
+    },
+    "history": 5,
+    "id": "cell65b",
+    "lean_declaration": "Grid91.W6.result",
+    "method": "grid",
+    "native_decide_dependencies": 18,
+    "p": 281,
+    "packed_sha256": "595ffdb8a082be23d63b40ec6d6f45f543e3ffd8ec32ebbbd8cc573acb9ad118",
+    "potential_sha256": "595ffdb8a082be23d63b40ec6d6f45f543e3ffd8ec32ebbbd8cc573acb9ad118",
+    "prices_sha256": "e4248f65323805d584ca3239cbf522c8581a9be04ad5c65cc136b58488d9dc2d",
+    "q": 1000,
+    "relation": ">",
+    "rows": 31997512,
+    "width": 6
+  },
+  {
+    "history": 5,
+    "id": "cell65e",
+    "manifest_sha256": "36149ae866d5cc916fd6301e38fcd72fb176cc9bdea899a046f7e838e609b60b",
+    "method": "grid",
+    "p": 9,
+    "packed_sha256": "3e31d21cb3ef4ebefa0ae72fc98d5a32872d92396ff69caf82bd51278b8dc6d9",
+    "potential_sha256": "3e31d21cb3ef4ebefa0ae72fc98d5a32872d92396ff69caf82bd51278b8dc6d9",
+    "prices_sha256": "e84265d597346d0336bce9ea61ade63bc999e64980acb1dc29c09b71f87709ac",
+    "q": 32,
+    "relation": ">",
+    "rows": 31997512,
+    "width": 6
+  }
+]

@@ -1,0 +1,64 @@
+\section{Certificate identity and checks}\label{sec:certificate}
+\begin{table}[h]
+\centering
+\caption{Successive internal grid certificates. Each entry is a strict
+lower bound in the same model. Equal dimensions can give different
+bounds because the prices and table entries can change.}\label{tab:history}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Instance & Width & History & States & $p/q$ & Decimal\\
+\midrule
+\code{cell54} & $5$ & $4$ & $2{,}129{,}858$ & $7/25$ & $0.28$\\
+\code{cell65b} & $6$ & $5$ & $31{,}997{,}512$ & $281/1000$ & $0.281$\\
+\code{cell65e} & $6$ & $5$ & $31{,}997{,}512$ & $9/32$ & $0.28125$\\
+\code{cell76d} & $7$ & $6$ & $448{,}333{,}724$ & $2821/10000$ & $0.2821$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:history} describes feasible examples. It does not
+identify the optimum at any width. Only the two data columns of
+Table~\ref{tab:results} are needed for the two replays supplied here.
+
+\paragraph{Data for the main result.}
+The prices are in \code{instances/cell76d/cell76d.json}.
+The separate data file \code{cell76d.dz} has
+$817{,}594{,}500$ bytes. The raw vector has $1{,}345{,}001{,}172$ bytes.
+The zlib stream encodes signed differences in the order of interleaved
+arm digits, newest first. The decoder orders the width-$6$
+parents, then ranks their extensions by their two oldest digits.
+It undoes the variable-length difference code and restores
+lexicographic state order. The order map and both data files are
+checked against the digests in the codec receipt.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\toprule
+\textbf{SHA-256 fingerprints for \code{cell76d}}\\[2pt]
+Price file\\[-1pt]
+{\footnotesize\ttfamily 649ed8a630f4b8dd3066c446b4e4fe651db3aa3095b55c96e8a089caa893f5fa}\\[2pt]
+Distributed data\\[-1pt]
+{\footnotesize\ttfamily f53d6fffae55a488224d8ac92cde4a67165f31a5f889294a841c4faaae99c327}\\[2pt]
+Decoded signed potential\\[-1pt]
+{\footnotesize\ttfamily b32fcf3fbf9643e051e3d39e976af0ca5379f988a1863c96548984ca957b0f6b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Range checks.}
+The main key $6^wU+V$ is below $6^{2w}=78{,}364{,}164{,}096$ and is
+stored in $8$ bytes. For $n$ states and $g$ groups,
+a packed successor $3i+1+\Delta$ is at most $3n-1=1{,}345{,}001{,}171$.
+Group references are below $n+g$. Both fit in unsigned 32 bits.
+For the first route the scaled coefficients are bounded by $2^{k+1}$
+and $|P|\le2^{23}$, so $10\cdot2^{23+k}$ bounds the absolute
+slack numerator in signed 128-bit arithmetic. The second route
+checks the sharper coefficient bound $2^{36}$, giving at most
+$6\cdot2^{59}$ in signed 64-bit arithmetic.
+
+\paragraph{Short inputs.}
+For the main table, direct evaluation on all $278{,}528$ ordered pairs
+with $i,j\ge 7$ and $i+j\le 16$ recovers the layer identity
+and tests $81{,}920$ local inequalities below the final layer. This
+finite diagnostic complements the proof of \eqref{eq:sum}.

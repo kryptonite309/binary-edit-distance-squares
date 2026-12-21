@@ -1,0 +1,21 @@
+{
+  "w": 7,
+  "n": 448333724,
+  "neg": 2491666,
+  "min_H": 4,
+  "denominator": 281474976710656,
+  "min_slack": 579941532333672,
+  "row": [
+    135967,
+    25401
+  ],
+  "prices_sha256": "649ed8a630f4b8dd3066c446b4e4fe651db3aa3095b55c96e8a089caa893f5fa",
+  "potential_sha256": "b32fcf3fbf9643e051e3d39e976af0ca5379f988a1863c96548984ca957b0f6b",
+  "power": true,
+  "boundary": true,
+  "threshold": [
+    2821,
+    10000
+  ],
+  "vector_bytes": 1345001172
+}

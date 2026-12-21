@@ -1,0 +1,13 @@
+{
+  "history": 6,
+  "id": "cell76d",
+  "method": "grid",
+  "p": 2821,
+  "packed_sha256": "f53d6fffae55a488224d8ac92cde4a67165f31a5f889294a841c4faaae99c327",
+  "potential_sha256": "b32fcf3fbf9643e051e3d39e976af0ca5379f988a1863c96548984ca957b0f6b",
+  "prices_sha256": "649ed8a630f4b8dd3066c446b4e4fe651db3aa3095b55c96e8a089caa893f5fa",
+  "q": 10000,
+  "relation": ">",
+  "rows": 448333724,
+  "width": 7
+}

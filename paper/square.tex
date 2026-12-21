@@ -1,0 +1,79 @@
+\section{A finite description of the two outgoing edges}\label{sec:square}
+With $d_{i0}=i$ and $d_{0j}=j$, the last operation gives
+\begin{equation}\label{eq:dp}
+ d_{ij}=\min\{d_{i-1,j}+1,\ d_{i,j-1}+1,\
+                  d_{i-1,j-1}+\ind{X_i\ne Y_j}\}.
+\end{equation}
+Fix $w\ge1$. At $i,j\ge w$ put $a_r=d_{i-r,j}-d_{ij}$ and
+$b_r=d_{i,j-r}-d_{ij}$ for $0\le r\le w$. The first arm $A$ records
+$(a_0,\ldots,a_w)$ and $(X_i,\ldots,X_{i-w+1})$. The second arm $B$
+records the analogous data for $b$ and $y_r=Y_{j-r+1}$, $1\le r\le w$.
+Let $S=(A,B)$ and write $\sw S=(B,A)$. Identify simultaneous bit
+complements by making the most recent bit of the first arm zero.
+Normalize again after swapping. Thus $S\mapsto\sw S$ is an involution.
+
+\begin{lemma}\label{lem:states}
+Set the north-west corner of a $w$ by $w$ square to zero. Choose
+each of the $2w$ top and left edge increments freely in $\{-1,0,1\}$
+and both length-$w$ words freely. Fill by \eqref{eq:dp}. The set
+$\Sg_w$ of resulting normalized arm pairs contains every true state.
+\end{lemma}
+\begin{proof}
+Insertion or deletion in either word changes its distance to a fixed
+word by at most one. Subtracting $d_{i-w,j-w}$ therefore gives allowed
+incoming data and preserves the recursion. Even for artificial data,
+all adjacent differences stay within one. Indeed, if the three old
+entries at a cell are $z,z+u,z+v$ with $|u|,|v|\le1$ relative to the
+north-west corner, the new one is $z+\min(1+u,1+v,\delta)$ with
+$\delta\in\{0,1\}$. The minimum lies in $[0,1]$, and is at most both
+$1+u$ and $1+v$. This proves both difference bounds by induction.
+\end{proof}
+
+Before seeing the next $X$ bit, the two prefixes determine
+$c_h=\ed(X_{1:i}h,Y_{1:j-w})-d_{i,j-w}$ for $h=0,1$. Substitution of
+the appended bit costs at most one. Hence
+\[
+ (c_0,c_1)\in\B=\{(u,v)\in\{-1,0,1\}^2:|u-v|\le1\}.
+\]
+For either choice of $h$ and its initial increment, put
+\begin{equation}\label{eq:extend}
+\begin{aligned}
+ l_w&=b_w+c_h,\\
+ l_r&=\min\{b_r+1,\ l_{r+1}+1,\ b_{r+1}+\ind{h\ne y_{r+1}}\}
+       &&(r=w-1,\ldots,0).
+\end{aligned}
+\end{equation}
+Then $\Delta_h=l_0$ is the corner increment. Prepend $h$ and drop
+the oldest first-arm bit. The new costs are $(0,a_0-l_0,\ldots,a_{w-1}-l_0)$
+and $(l_r-l_0)_{r=0}^w$. Denote the normalized result by $T_h(S,c_h)$.
+It lies in $\Sg_w$ even for artificial data. Append this row to a
+realization and delete its oldest row. The new top edge is admissible
+by Lemma~\ref{lem:states}. Complementing the inputs exchanges the
+labels $h$ and exchanges $c_0,c_1$. This preserves $\B$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=12mm,y=6mm,font=\small]
+ \draw[bluegray,thin] (0,0) grid[xstep=12mm,ystep=6mm] (4,4);
+ \draw[ink,line width=1pt] (0,0)--(4,0)--(4,4);
+ \draw[linkblue,thick,->] (0,-1.45)--(4.6,-1.45);
+ \foreach \k in {0,...,4}{
+    \draw[bluegray] (\k,0)--(\k,-1.45);
+    \fill[ink] (\k,0) circle (1.4pt);
+    \fill[linkblue] (\k,-1.45) circle (1.4pt);
+    \fill[ink] (4,\k) circle (1.4pt);
+ }
+ \node[left] at (0,0) {$b_w$};
+ \node[left] at (0,-1.45) {$b_w+c_h$};
+ \node[right] at (4,4) {$a_w$};
+ \node[right] at (4,0) {$a_0=b_0=0$};
+ \node[right] at (4.6,-1.45) {$l_0=\Delta_h$};
+ \node[above] at (0,4) {$(i-w,j-w)$};
+ \node[below] at (2,-1.5) {\color{linkblue}new row};
+ \node[above,fill=white,inner sep=2pt] at (2,0.1) {arm $B$};
+ \node[right] at (4,2) {arm $A$};
+\end{tikzpicture}
+\caption{Extending the first string, illustrated for $w=4$. Costs are relative
+to the old corner. The leftmost new value initializes the row. OpenAI
+Codex generated the TikZ code for this diagram from equation~\eqref{eq:extend}.}
+\end{figure}

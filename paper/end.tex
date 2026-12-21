@@ -1,0 +1,58 @@
+\section{Reproduction and scope}\label{sec:limits}
+The computational supplement has a small archive and a separate
+potential file. Unpack the archive and place the potential file beside
+the verifier as specified in the accompanying instructions. From the
+unpacked directory, run
+\begin{quote}\small\ttfamily
+sha256sum -c SHA256SUMS\\
+python3 -IB verify.py small\\
+python3 -IB verify.py main
+\end{quote}
+The first Python command checks the smaller certificate. The second
+checks the main result. Each builds both enumerators in a fresh
+directory, compares ordered state keys byte for byte, compares computed
+receipts with the supplied reference files and separately recalculates
+selected rows using the elementary recurrence.
+The calculations used little-endian x86-64 Linux,
+Python 3.12 and GNU C++ 13 with C++20. A GPU is unnecessary for
+verification. OpenAI Codex assisted in deriving the argument and generated
+and ran the search and verification code. The search adjusted approximate potentials to reduce row
+violations and used floating-point extrapolation. Only the final
+rational inputs and integer tables enter the proof.
+
+\paragraph{Limitations.}
+Both implementations were run within the same project. They share
+the mathematical specification, input files and encoding. The
+computer-assisted step is open to scrutiny through these files.
+We have no independent external verification to report.
+The present argument treats
+independent fair bits with unit costs. General alphabets, dependent
+sources and other cost functions would require checking the local
+uncertainty set, prices and boundary estimates afresh.
+
+\paragraph{Formal proof status.}
+\input{formal}
+
+\paragraph{Data availability.}
+The \href{https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v1.0}{version 1.0 release}
+includes the article, its sources, the verification supplement and
+the separate file \code{cell76d.dz} needed for the main certificate.
+
+\section*{Statement on the use of AI tools}
+\addcontentsline{toc}{section}{Statement on the use of AI tools}
+During the preparation of this work, the author used ChatGPT as an
+assistive tool to explore proof strategies and intermediate
+arguments, generate Lean~4 formalization and arithmetic verification
+scripts, assist with literature comparison, and aid in \LaTeX{}
+drafting and editing. The author directed the project.
+For this study, the assistance included developing and running
+the parameter search and certificate checkers with OpenAI Codex.
+The computational replays are internal checks. No independent
+external replication is claimed.
+\clearpage
+\begingroup
+\small
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup

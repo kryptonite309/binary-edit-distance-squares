@@ -1,0 +1,46 @@
+{
+  "id": "cell54",
+  "method": "grid",
+  "width": 5,
+  "history": 4,
+  "p": 7,
+  "q": 25,
+  "relation": ">",
+  "rows": 2129858,
+  "prices_sha256": "172ab4574689a08ab5648bffbce098c7cd4043e9f38bb43bbdb15c4e67bb6892",
+  "potential_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+  "packed_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+  "format": "i24",
+  "raw_bytes": 6389574,
+  "source_date": "2026-12-21",
+  "sources": {
+    "price": {
+      "path": "search/cert/cell54.json",
+      "bytes": 303,
+      "sha256": "172ab4574689a08ab5648bffbce098c7cd4043e9f38bb43bbdb15c4e67bb6892"
+    },
+    "payload": {
+      "path": "search/cert/cell54.i24",
+      "bytes": 6389574,
+      "sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565"
+    },
+    "rect": {
+      "path": "search/results/rect54.json",
+      "bytes": 431,
+      "sha256": "e8019bd3206d41a6bdfdc5e3ae46199fccd225a384bd41c2ab9f00cc0eff7bd6"
+    },
+    "bracket": {
+      "path": "search/results/bracket54.json",
+      "bytes": 1088,
+      "sha256": "49d4752cbe76db14e5f66c29fd292b61b9b78529d12c5b875d9e139892103b21"
+    },
+    "rational": {
+      "path": "search/results/rational54.json",
+      "bytes": 1069,
+      "sha256": "f297989125ad69bf26e9b73ff62bcde4d35aa10517798c83836f4e6259c59830"
+    }
+  },
+  "comparisons": [],
+  "external_checks": "release/gridkit/evidence/cell54/result.json",
+  "lean_status": "lean/instances/cell54/status.json"
+}

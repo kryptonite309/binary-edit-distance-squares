@@ -1,0 +1,12 @@
+{
+  "w": 7,
+  "max_total": 16,
+  "states_sampled": 105483,
+  "all_pairs": 278528,
+  "local_rows": 81920,
+  "layers": 2,
+  "identity": true,
+  "price_pairing": true,
+  "strict": true,
+  "smallest_numerator_hash": "b7962ce4e95daede8d43ed51c815997d6518b16f727f096f3fde079d2fd1f32e"
+}

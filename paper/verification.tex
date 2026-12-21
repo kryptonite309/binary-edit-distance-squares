@@ -1,0 +1,63 @@
+\section{How to verify a certificate}\label{sec:check}
+
+\paragraph{Prices and storage.}
+The JSON file specifies $w$, a scale $s$, and integers $a,b$ and
+$u_m$. Put $x=a/s$, $t=b/s$, $z_m=u_m/s$. Order masks $m$ by
+increasing integer value. Include exactly those with bit zero set and
+even population, using positions $0$ through $w-1$ in these examples.
+For $v=(h,X_i,\ldots,X_{i-w+2})$ put
+\begin{equation}\label{eq:price}
+ Z(A,h)=\prod_m z_m^{(-1)^{\sum_{k\in m}v_k}},\qquad
+ K=\prod_m\max(z_m,z_m^{-1}).
+\end{equation}
+Here $k\in m$ means that bit $k$ is set. Flipping $h$ inverts every
+factor and complementing all letters preserves every parity.
+The first-arm code is
+\[
+ U=\sum_{r=1}^w 6^{r-1}(3X_{i-r+1}+1+a_r-a_{r-1}).
+\]
+Define $V$ similarly. In increasing order of $6^wU+V$ after
+normalization, read one signed little-endian three-byte two's-complement
+integer per state. A negative value must retain its sign throughout.
+
+\paragraph{Enumeration.}
+To grow a rectangle by one row, choose a bit and an incoming
+increment. The old outgoing edges determine all new values up to a
+common translation by \eqref{eq:extend}. Each of the six choices can
+be attached to any realization. Conversely deleting the last row
+recovers a predecessor and such a choice. Thus retaining one copy
+of each outgoing pair loses no extension. Adding a column is symmetric.
+Complement normalization is harmless because both bit choices are
+enumerated. Starting with the empty rectangle, \code{rect.cpp}
+alternates rows and columns. It evaluates \eqref{eq:extend} by
+unrolling the minimum to the first term other than $l_{r+1}+1$.
+
+For a second construction, \code{press.cpp} begins with all normalized
+unit squares and grows a row and a column together. Their new strips
+are independent up to their common corner. All $36$ choices are
+available, and the last corner is given by \eqref{eq:dp}. Deleting
+both strips proves the converse. At a strip step with old outward
+difference $f$ and entering change $c$, the new change is
+$g=\min(1,f+\min(c+1,\ind{y\ne h}))$ and the new outward
+difference is $f+c-g$. This is \eqref{eq:extend} in differences.
+
+\paragraph{Two checks.}
+One route rounds $2^k xZt^\Delta/2$ up for a nonnegative successor
+value and down for a negative one. Each product bounds the true
+scaled product from above, as do sums and maxima. The subtracted
+maxima therefore give a lower bound on slack. The second route uses
+simultaneous growth and groups $Q$ by $(U\bmod 6^{w-1},V)$ since the
+dropped digit affects neither price nor successor. It keeps $P$ on full
+states and checks every swap orbit once, marking all indices to check
+coverage. A fixed point contributes twice to $H$.
+
+\paragraph{Recovering the exact minimum.}
+Write $M=\max_S|P(S)|$. Let $r_i$ be a lower numerator at scale
+$D=2^b$ for orbit $i$ and $s_i$ its true slack. Each rounded product
+costs at most $M$ in scaled units. Each maximum is over sums of two
+products, hence its error is at most $2M$, even if its maximizer
+changes. Thus $r_i\le Ds_i\le r_i+4M$. Put $r=\min_i r_i$.
+An orbit with $r_i>r+4M$ cannot minimize $s_i$, since an orbit
+attaining $r$ has $Ds_i\le r+4M$. The second check evaluates all
+remaining orbits exactly by rational arithmetic. This proves the
+minimum without requiring a common denominator over the entire graph.

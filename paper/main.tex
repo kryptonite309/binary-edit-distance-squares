@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs,newtxtext,newtxmath,microtype}
+\usepackage[margin=31mm,top=28mm,bottom=29mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,caption,tikz}
+\definecolor{ink}{HTML}{152F4D}
+\definecolor{steel}{HTML}{405572}
+\definecolor{linkblue}{HTML}{244E77}
+\definecolor{body}{HTML}{181B21}
+\definecolor{bluegray}{HTML}{92A3B5}
+\usepackage[colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdfauthor={Jiarui Xu},pdftitle={Signed potentials on edit-distance squares},
+  pdfsubject={A lower bound for the random binary edit distance constant}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Signed potentials on edit-distance squares}
+\fancyhead[R]{\footnotesize\scshape\color{steel}Working paper \enspace\textperiodcentered\enspace 21 December 2026}
+\fancyfoot[C]{\small\color{steel}\thepage}
+\renewcommand{\headrule}{\color{bluegray}\hrule width\headwidth height 0.4pt}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{15}{18}\selectfont}{\thesection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.2ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\newtheoremstyle{result}{8pt}{8pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\ed}{\operatorname{ed}}
+\newcommand{\sw}[1]{#1^{\mathrm{op}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.3em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\input{instance}
+\begin{document}
+\color{body}\thispagestyle{plain}
+\begin{center}
+{\color{ink}\bfseries\fontsize{21}{25}\selectfont
+Signed potentials on edit-distance squares\par}
+\vspace{11pt}
+{\large Jiarui Xu\textsuperscript{*}\par}
+\vspace{3pt}
+{\small\color{steel}\itshape Working paper \enspace\textperiodcentered\enspace 21 December 2026\par}
+\end{center}
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Unrefereed working paper. Numerical version \edition.
+The last section describes the verification scope and the use of AI tools.}
+\endgroup
+\begin{quotation}\small\noindent
+{\color{ink}\textsc{Abstract.}}\enspace
+We give a computer-assisted lower bound for the limiting mean edit
+distance per letter between two independent uniform binary strings.
+A finite table assigns a signed value to each orientation of the two
+outgoing edges of a dynamic programming square. The two values have
+positive sum. Their conditional inequalities telescope over complete
+antidiagonals, leaving only two summable boundary terms.
+The argument uses the true prefix distances and requires no selection
+among optimal alignments. \abstractclaim{}
+A smaller certificate permits a quick check. We also prove that
+enlarging the square preserves feasibility.
+\par\smallskip\noindent{\itshape Keywords.} Edit distance, random strings, dynamic programming,
+computer-assisted proof.\\
+{\itshape 2020 Mathematics Subject Classification.} 60C05, 68R15.
+\end{quotation}
+
+\section{The lower bound}\label{sec:intro}
+Let $X$ and $Y$ be independent sequences of independent fair bits.
+An insertion, deletion or substitution of one letter has cost one.
+Write $d_{ij}=\ed(X_{1:i},Y_{1:j})$ and $e_n=\E d_{nn}$. Concatenating
+an edit of each of two consecutive blocks gives
+$e_{m+n}\le e_m+e_n$. Thus $C_{91}=\lim_{n\to\infty} e_n/n
+=\inf_{n\ge1} e_n/n$ by subadditivity. The subscript follows
+Problem 91a of the public bounds table~\cite{table}.
+
+\begin{theorem}\label{thm:main}
+For this unit-cost binary model, $\displaystyle C_{91}>\target$.
+\end{theorem}
+
+A finite mean $e_n/n$ directly bounds the constant from above. For
+the reverse direction we weight every prefix pair by a decreasing
+exponential of its distance. A bound on the resulting mass limits how
+often pairs can have small distance. The difficulty is to propagate
+this bound when a finite window hides the rest of the distance matrix.
+
+We keep two pieces of information about the hidden boundary. Its
+increment for either possible next letter lies in $\{-1,0,1\}$, and
+the two possible increments differ by at most one. We take the
+worst average over pairs fixed \emph{before} the bit is revealed. One inequality per
+state then pays for growth in both coordinate directions. Theorem~\ref{thm:criterion}
+proves the implication. Section~\ref{sec:check} explains how to
+check a table, and Section~\ref{sec:data} gives the numerical results.
+
+The intermediate conclusion is a summability statement. For suitable
+$x>1$, $0<t<1$ and positive factors $Z_i^X,Z_j^Y$ with zero mean
+logarithm, we prove
+\[
+ \sum_{i,j\ge w}\E\!\left[x^{i+j} t^{d_{ij}}Z_i^X Z_j^Y\right]<\infty.
+\]
+Along the diagonal, Jensen's inequality then recovers a lower bound on
+mean distance. Away from the diagonal, the elementary lower bound
+$d_{ij}\ge |i-j|$ controls the terms at the two ends of each layer.
+\clearpage
+\input{context}
+\clearpage
+\input{square}
+\clearpage
+\input{mass}
+\clearpage
+\input{structure}
+\clearpage
+\input{verification}
+\clearpage
+\input{numbers}
+\clearpage
+\input{certificate}
+\clearpage
+\input{end}
+\end{document}

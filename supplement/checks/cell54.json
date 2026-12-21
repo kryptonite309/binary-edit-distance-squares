@@ -1,0 +1,132 @@
+{
+  "external_review": false,
+  "history": 4,
+  "human_review": false,
+  "id": "cell54",
+  "internal_replay": true,
+  "lean_included": false,
+  "manifest_sha256": "6acf4c2f745eb27562082778b3b8ad2335af0cf22ab5019072c4ca618221ea6f",
+  "method": "grid",
+  "minimum_row": [
+    3542,
+    3542
+  ],
+  "ordered_keys_sha256": "5a18e363b7f601ead1c1da887c1bef3e99bdbc2e16786645c1f8ddce2d723b2b",
+  "p": 7,
+  "packed_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+  "potential_sha256": "69e7d2dd724f2fc5545793de70ac2e47d3c8c3c1cca223ef1c5b667eadbde565",
+  "prices_sha256": "172ab4574689a08ab5648bffbce098c7cd4043e9f38bb43bbdb15c4e67bb6892",
+  "q": 25,
+  "receipts": {
+    "bracket": "49d4752cbe76db14e5f66c29fd292b61b9b78529d12c5b875d9e139892103b21",
+    "rational": "f297989125ad69bf26e9b73ff62bcde4d35aa10517798c83836f4e6259c59830",
+    "rect": "e8019bd3206d41a6bdfdc5e3ae46199fccd225a384bd41c2ab9f00cc0eff7bd6"
+  },
+  "relation": ">",
+  "rows": 2129858,
+  "spot": {
+    "first_negative": 116,
+    "id": "cell54",
+    "manifest_sha256": "6acf4c2f745eb27562082778b3b8ad2335af0cf22ab5019072c4ca618221ea6f",
+    "minimizer": [
+      3542,
+      3542
+    ],
+    "rational_minimum_checked": true,
+    "rect_checked": true,
+    "row_examples": [
+      {
+        "H": 3196835,
+        "arms": [
+          0,
+          129
+        ],
+        "index": 116,
+        "optimal_left": [
+          1,
+          1,
+          [
+            6400,
+            328358,
+            -1
+          ],
+          [
+            1417337,
+            1341596,
+            -1
+          ]
+        ],
+        "optimal_right": [
+          -1,
+          0,
+          [
+            311883,
+            1685960,
+            -1
+          ],
+          [
+            1141786,
+            716290,
+            0
+          ]
+        ],
+        "p": [
+          -406195,
+          3603030
+        ],
+        "rounded_denominator": 1073741824,
+        "rounded_numerator": 61304090847646,
+        "scaled_exact_floor": 502203121939124537,
+        "swap": 1355056
+      },
+      {
+        "H": 2092402,
+        "arms": [
+          3542,
+          3542
+        ],
+        "index": 1089403,
+        "optimal_left": [
+          1,
+          1,
+          [
+            1690111,
+            1239456,
+            1
+          ],
+          [
+            838786,
+            1890224,
+            1
+          ]
+        ],
+        "optimal_right": [
+          1,
+          1,
+          [
+            1690111,
+            1239456,
+            1
+          ],
+          [
+            838786,
+            1890224,
+            1
+          ]
+        ],
+        "p": [
+          1046201,
+          1046201
+        ],
+        "rounded_denominator": 1073741824,
+        "rounded_numerator": 4159404640,
+        "scaled_exact_floor": 34119340627319,
+        "swap": 1089403
+      }
+    ],
+    "sample_size": 259,
+    "strict_power": true,
+    "xtK_lt_one": true
+  },
+  "width": 5
+}

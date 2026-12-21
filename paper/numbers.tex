@@ -1,0 +1,58 @@
+\section{The numerical inequalities}\label{sec:data}
+Both certificates have scale $s=10^{14}$. The price numerator pairs are
+\[
+\begin{aligned}
+ \code{cell76d}\quad &(a,b)=(105714692801247,67435405624044),\\
+ \code{cell54}\quad &(a,b)=(106651892347277,63128364550693).
+\end{aligned}
+\]
+The corresponding lists of $u_m$ have $32$ and $8$ entries in
+the mask order of \eqref{eq:price}. For each column of
+Table~\ref{tab:results}, integer comparisons give
+\begin{equation}\label{eq:strict}
+ xtK<19/25<1,\qquad a^{2q}b^p>s^{2q+p}.
+\end{equation}
+\begin{table}[h]
+\centering
+\caption{Checks for the small and main certificates. The minimum true
+slack is $\epsilon_*=\min_S(H(S)-Q(S)-Q(\sw S))$.
+The last line uses a common scale.}\label{tab:results}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \code{cell54} & \code{cell76d}\\
+\midrule
+Width and history & $(5,4)$ & $(7,6)$\\
+Threshold $p/q$ & $7/25$ & $2821/10000$\\
+Oriented states & $2{,}129{,}858$ & $448{,}333{,}724$\\
+Groups for $Q$ & $538{,}237$ & $119{,}409{,}279$\\
+Swap orbits & $1{,}065{,}737$ & $224{,}178{,}553$\\
+Negative entries & $8{,}674$ & $2{,}491{,}666$\\
+Minimum $H$ & $152{,}980$ & $4$\\
+Minimizing arm codes & $(3542,3542)$ & $(135967,25401)$\\
+First scale $2^k$ & $2^{30}$ & $2^{48}$\\
+Lower bound on $2^k\epsilon_*$ & $4{,}159{,}404{,}640$ & $579{,}941{,}532{,}333{,}672$\\
+Exact $\lfloor2^{43}\epsilon_*\rfloor$ & $34{,}119{,}340{,}627{,}319$ & $18{,}123{,}173{,}056{,}840$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the main certificate the second route uses $D=2^{36}$,
+$r=141{,}582{,}676{,}666$ and $M=7{,}733{,}373$. Exactly $1$ swap orbit lies in the
+band $r_i\le r+4M$. Its representative has zero-based index $235{,}573{,}842$.
+The first route reaches its minimum at the same arm codes. The two
+ordered lists of state keys agree byte for byte.
+
+\paragraph{Two checks by direct substitution.}
+At the minimizing state the two values are $2{,}287{,}876$ and $3{,}472{,}874$,
+so $H=5{,}760{,}750$. Maximizing boundary pairs in the two orientations
+are $(-1, -1)$ and $(-1, 0)$ respectively. At $(0, 129)$ the
+values $-420{,}270$ and $3{,}002{,}700$ give $H=2{,}582{,}430$. These illustrate why
+positivity is tested on the sum. The supplement gives the successor
+indices, increments and values for both examples.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In each column take $\epsilon$ equal to the penultimate entry divided
+by the indicated $2^k$. It is positive and \eqref{eq:test} holds.
+Theorem~\ref{thm:criterion} and \eqref{eq:strict} give the main bound
+for $p/q=2821/10000$ and separately $C_{91}>7/25$.
+\end{proof}

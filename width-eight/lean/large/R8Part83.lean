@@ -1,0 +1,14 @@
+import R8Data
+
+
+namespace Grid91.R8
+open Tail
+set_option autoImplicit false
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 12000
+set_option pp.fullNames true
+set_option pp.privateNames true
+theorem checked83 : k.sectionOK 324000000 4000000 := by native_decide
+theorem part83 : k.Span 324000000 328000000 := k.section_sound checked83
+#print axioms part83
+end Grid91.R8

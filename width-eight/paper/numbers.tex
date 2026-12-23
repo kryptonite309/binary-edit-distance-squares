@@ -1,0 +1,69 @@
+\section{The width-eight bound}\label{sec:result}
+
+The file \code{rad7m.json} specifies the numerators of all the prices
+in \eqref{eq:price}, with $a=\finalprice$, $b=\distprice$ and
+$\sigma=10^{14}$. The certificate \certedition{} uses the five values
+per state in \code{eq7m.cols}. The suffix of the latter identifies
+the construction price, not the price of the final test.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Integer comparison gives
+\[
+ 25ab\prod_m\max(u_m,\sigma)<19\sigma^2\prod_m\min(u_m,\sigma),
+ \qquad a^{9328}b^{1317}>\sigma^{10645}.
+\]
+Thus $xtK<19/25$ and $x^{2\cdot4664}t^{1317}>1$.
+The two enumerations of Section~\ref{sec:check} give
+$448{,}333{,}724$ oriented states of width seven. There are
+$23{,}382$ fixed points and $224{,}178{,}553$ swap orbits.
+The grouped calculation uses $119{,}409{,}279$ transition groups.
+The checks give the following minima over all orbits.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Calculation & $D$ & $\min_s(B_s+B_{\bar s})$ & $\min_i r_i$\\
+\midrule
+Grouped transitions & $2^{30}$ & $64$ & $263318680$\\
+Direct extensions & $2^{48}$ & $64$ & $\tablegap$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By the direct calculation $R_s+R_{\bar s}\ge \tablegap/2^{48}>0$
+for every orbit. Proposition~\ref{prop:five} now gives
+\eqref{eq:test} at width eight. Theorem~\ref{thm:criterion} and
+the strict power comparison prove the result.
+\end{proof}
+
+\paragraph{Size of the arithmetic.}
+The table has $8{,}966{,}674{,}480$ bytes, with
+$M=386580643<2^{29}$. At $D=2^{30}$ each rounded coefficient
+is at most $2^{31}$. Hence the sum of four weighted terms and two
+scaled entries has absolute value below $5\cdot 2^{60}$, within
+signed 64-bit range. The direct calculation uses 128-bit accumulators.
+The combined arm code is less than $6^{14}<2^{37}$. Rational operations
+for the prices and the two scalar tests use arbitrary precision.
+
+\paragraph{An exact check of the tightest orbit.}
+Let $m_*=\min_i m_i$ for the independent-digit relaxation.
+Compute an upper bound $U_*$ by evaluating one orbit exactly,
+using the minimizer of the direct test at $2^{48}$. Only orbits with
+$r_i\le\lfloor D U_*\rfloor$ can attain $m_*$. At $D=2^{30}$
+the cutoff is $501502444$. Two orbits survive and the smallest
+excluded numerator is $744146076$. Exact rational evaluation of
+both orbits gives
+\[
+ \lfloor 2^{48}m_*\rfloor=131465856798544.
+\]
+There is one minimizing orbit. In the orientation with arm codes
+$(10886,143985)$ its minimizing digits are $(3,0)$. The rational
+value is recorded in \code{rad7m-frontier.json}. This quantity
+measures residual slack in the local test. It gives no estimate
+of the difference between $C_{91}$ and the bound.
+
+\paragraph{A check on actual words.}
+For $i,j\ge8$ and $i+j\le18$, enumerating all ordered word pairs
+gives $1{,}114{,}112$ visits. The $327{,}680$ visits with
+$i+j\le17$ allow a check of the next layer. The program
+\code{triangles.py} checks price pairing, the local inequality
+and the complete layer identity on these data. This diagnostic
+cannot replace the universal test on the artificial squares.

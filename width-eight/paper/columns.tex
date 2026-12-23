@@ -1,0 +1,78 @@
+\section{An extra letter without an enlarged state list}\label{sec:columns}
+
+Proposition~\ref{prop:lift} ignores the last digit on each extended
+arm. We now retain the last digit on the arm in the direction of the
+potential. The other digit will specify which boundary increments may
+occur. This distinction separates a two-digit test into two tests
+on a single digit.
+
+Fix $w\ge1$. For a state $S^+$ of width $w+1$ write $s=\pi S^+=(A,B)$
+and $\bar s=\sw s$. Encode the extra digit of the first arm by
+\[
+ e_X=3(X_{i-w}\mathbin{\oplus}Y_j)+1+a_{w+1}-a_w,
+\]
+where $\oplus$ denotes addition modulo two. Define $e_Y$ by exchanging
+the strings and using $b_{w+1}-b_w$. These definitions also use only
+the labels in an artificial square. Each digit is in $\{0,\ldots,5\}$.
+Complementing both strings fixes both digits, and swapping exchanges
+them. Give each $s$ five values $F_s(0),\ldots,F_s(4)$, extend by
+$F_s(5)=F_s(2)$, and set
+\[
+ P(S^+)=F_s(e_X),\qquad P(\sw{(S^+)})=F_{\bar s}(e_Y).
+\]
+The price ignores the extra letter. When a bit is appended to $X$,
+the new extra digit is
+$d_s=3(X_{i-w+1}\mathbin{\oplus}Y_j)+1+a_w-a_{w-1}$.
+It is independent of the appended bit and the incoming change.
+Indeed, the old $w$th digit moves out one place, both of its costs
+are translated by the same amount, and the newest $Y$ bit stays fixed.
+
+Normalize the newest $X$ bit to zero. For $h=0,1$ and $k=0,1,2$
+use the width-$w$ recurrence~\eqref{eq:extend} with $c_h=k-1$ to form
+\begin{align}
+ V_{hk}(s)&=\tfrac{x}{2}Z(A,h)t^{\Delta_h}F_{T_h(s,k-1)}(d_s),\\
+ W_s(3y+k)&=V_{yk}(s)+
+   \max\{V_{1-y,k}(s),V_{1-y,\min(k+1,2)}(s)\}.\label{eq:W}
+\end{align}
+In particular $W_s(2)=W_s(5)$. This motivates the equality imposed
+on $F$. We make no claim that all feasible potentials have this form.
+Write
+\[
+ B_s=\min_e F_s(e),\qquad
+ R_s=\min_e\{F_s(e)-W_{\bar s}(e)\}.
+\]
+
+\begin{proposition}\label{prop:five}
+If $B_s+B_{\bar s}>0$ and $R_s+R_{\bar s}\ge\epsilon>0$ for all
+$s\in\Sg_w$, then $P$ satisfies~\eqref{eq:test} at width $w+1$.
+\end{proposition}
+\begin{proof}
+Write $e_Y=3y+k$ and $r=k-1$. At the outer cut let the incoming
+increments be $(u_0,u_1)\in\B$. Moving one cell inward gives
+\[
+ c_h=\min\{1,r+1+u_h,r+\ind{h\ne y}\}.
+\]
+Thus $c_y=r$ and $c_{1-y}$ equals $r$ or $\min(1,r+1)$.
+Both possibilities are attained by taking $u_0=u_1=-1$ or
+$u_0=u_1=0$, respectively. The remaining recurrence agrees with the
+projected one. Consequently the maximum for the first direction is
+$W_s(e_Y)$. The corresponding maximum after swapping is
+$W_{\bar s}(e_X)$, since the digit already includes the change of
+normalization.
+
+The sum of the two potential values is at least $B_s+B_{\bar s}$.
+Subtract the two maxima and group the terms by digit. The slack is
+\[
+ \bigl(F_s(e_X)-W_{\bar s}(e_X)\bigr)
+ +\bigl(F_{\bar s}(e_Y)-W_s(e_Y)\bigr)
+ \ge R_s+R_{\bar s}.
+\]
+Taking these minima independently allows even combinations of digits
+that have no common realization. This proves the sufficient condition.
+\end{proof}
+
+For instance, if $e_Y=3$, then $y=1$ and $r=-1$. The change for
+bit one is fixed at $-1$ and the change for bit zero may be $-1$ or
+$0$. Thus $W_s(3)=V_{10}(s)+\max\{V_{00}(s),V_{01}(s)\}$.
+The term paying for this maximum is $F_{\bar s}(3)$. Using
+$F_s(3)$ instead would pair values indexed by different digits.

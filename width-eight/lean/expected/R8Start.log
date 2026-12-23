@@ -1,0 +1,2 @@
+index=32485080 minH=306896389 gap=131465856798542 pairs=36 controls=4 passed
+'Grid91.R8.initial' depends on axioms: [propext, Grid91.R8.initial._native.native_decide.ax_1_1]

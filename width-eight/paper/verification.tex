@@ -1,0 +1,66 @@
+\section{How to verify a certificate}\label{sec:check}
+
+\paragraph{Prices and storage.}
+The parameter file specifies the base width $w$, the scale $\sigma$
+and integers $a,b,u_m$. Put $x=a/\sigma$, $t=b/\sigma$ and
+$z_m=u_m/\sigma$. For a history of $\ell$ letters, take the masks
+$0<m<2^{\ell+1}$ with bit zero set and even population, in increasing
+order. For $v=(h,X_i,\ldots,X_{i-\ell+1})$ put
+\begin{equation}\label{eq:price}
+ Z(A,h)=\prod_m z_m^{(-1)^{\sum_{k\in m}v_k}},\qquad
+ K=\prod_m\max(z_m,z_m^{-1}).
+\end{equation}
+Here $k\in m$ means that bit $k$ is set. Flipping $h$ inverts every
+factor and complementing all letters preserves every parity.
+The first-arm code is
+\[
+ U=\sum_{r=1}^w 6^{r-1}(3X_{i-r+1}+1+a_r-a_{r-1}).
+\]
+Define $V$ similarly. In increasing order of $6^wU+V$ after
+normalization, read five signed little-endian 32-bit integers per
+state, in digit order $0,\ldots,4$. The width-eight calculation uses
+$w=7$, $\ell=6$, hence $32$ price factors. The earlier single-value
+file~\cite{squarepaper} has a different encoding.
+
+\paragraph{Enumeration.}
+To grow a rectangle by one row, choose a bit and an incoming
+increment. The old outgoing edges determine all new values up to a
+common translation by \eqref{eq:extend}. Each of the six choices can
+be attached to any realization. Conversely deleting the last row
+recovers a predecessor and such a choice. Thus retaining one copy
+of each outgoing pair loses no extension. Adding a column is symmetric.
+Complement normalization is harmless because both bit choices are
+enumerated. Starting with the empty rectangle, \code{rect.cpp}
+alternates rows and columns. It evaluates \eqref{eq:extend} by
+unrolling the minimum to the first term other than $l_{r+1}+1$.
+
+For a second construction, \code{press.cpp} begins with all normalized
+unit squares and grows a row and a column together. Their new strips
+are independent up to their common corner. All $36$ choices are
+available, and the last corner is given by \eqref{eq:dp}. Deleting
+both strips proves the converse. At a strip step with old outward
+difference $f$ and entering change $c$, the new change is
+$g=\min(1,f+\min(c+1,\ind{y\ne h}))$ and the new outward
+difference is $f+c-g$. This is \eqref{eq:extend} in differences.
+
+\paragraph{Two implementations.}
+In the square graph, group transitions by $(U\bmod 6^\ell,V)$
+for $\ell=w-1$. The omitted digit affects neither the price nor the
+projected successor. Crucially, it \emph{does} enter $d_s$.
+The checker retains that digit separately and uses the group for the
+opposite orientation to evaluate $W_{\bar s}$ in $R_s$. With normalized
+first arm, $d_{\bar s}=\lfloor V/6^{w-1}\rfloor$. It checks that
+the pairs cover every state exactly once. The second implementation
+enumerates rectangular extensions, all six extra digits and all seven
+outer boundary pairs directly. Both include a fixed point twice in
+the sum for its orbit.
+
+At scale $D$ round $DxZt^\Delta/2$ up for a nonnegative successor
+entry and down for a negative one. Each product bounds the scaled
+product from above. Addition and maximum preserve the bound.
+Subtracting and minimizing gives a lower bound on each residual.
+If $M=\max_{s,e}|F_s(e)|$, each product error is at most $M$.
+For the exact relaxed slack $m_i=R_s+R_{\bar s}$ on orbit $i$ and
+its computed lower numerator $r_i$, this gives
+$r_i\le Dm_i\le r_i+4M$, even if rounding changes the maximizers
+or minimizing digits.

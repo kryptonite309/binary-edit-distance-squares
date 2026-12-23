@@ -1,20 +1,20 @@
 cff-version: 1.2.0
 message: "Please cite this working paper when using the result or the verification programs."
-title: "Signed potentials on edit-distance squares"
+title: "Signed potentials and five-column certificates for random binary edit distance"
 type: software
 authors:
   - family-names: "Xu"
     given-names: "Jiarui"
-version: "1.0"
-date-released: 2026-12-21
+version: "2.0"
+date-released: 2026-12-23
 repository-code: "https://github.com/kryptonite309/binary-edit-distance-squares"
-url: "https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v1.0"
+url: "https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v2.0"
 preferred-citation:
   type: unpublished
   authors:
     - family-names: "Xu"
       given-names: "Jiarui"
-  title: "Signed potentials on edit-distance squares"
+  title: "Signed potentials and five-column certificates for random binary edit distance"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v1.0"
+  version: "2.0"
+  url: "https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v2.0"

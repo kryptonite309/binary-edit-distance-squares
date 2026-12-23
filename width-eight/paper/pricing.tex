@@ -1,0 +1,52 @@
+\section{Choosing the scale for a fixed table}\label{sec:price}
+
+A small absolute slack can occur where the two values of the potential
+nearly cancel. To increase $x$, it matters how large the slack is
+\emph{relative} to their sum. Hold $t,Z$ and $F$ fixed. For a base
+orbit $\{s,\bar s\}$ and digits $u,v\in\{0,\ldots,4\}$ write
+\[
+ H_{uv}=F_s(u)+F_{\bar s}(v),\qquad
+ S_{uv}=D H_{uv}-A_s(u)-A_{\bar s}(v).
+\]
+Here $D$ is a positive integer and $A_s(u)$ is an integer upper bound
+on $D W_{\bar s}(u)$ at the old value of $x$. We suppress the orbit in
+the subscripts. In the next minimum both digits vary independently,
+even for a fixed point of the swap.
+
+\begin{proposition}\label{prop:price}
+Assume $H_{uv},S_{uv}>0$ and let
+$\rho=\min_{s,u,v} S_{uv}/(D H_{uv})$. If $\rho<1$, then any
+$1<c<1/(1-\rho)$ preserves strict feasibility of the local tests
+at the price $cx$. The new slack is at least
+$(\min H_{uv})(1-c(1-\rho))$.
+\end{proposition}
+\begin{proof}
+The outgoing sum at $x$ is at most
+$(A_s(u)+A_{\bar s}(v))/D\le (1-\rho)H_{uv}$.
+Multiplication by $c>0$ commutes with each maximum, including a
+maximum of negative numbers. The exact outgoing sum at $cx$ is
+therefore at most $c(1-\rho)H_{uv}$. Subtract and minimize.
+\end{proof}
+
+One must still check $(cx)tK<1$ and the new strict power inequality.
+In particular the endpoint of the interval is not included.
+To find $\rho$, compute $S_{\min}$ and $H_{\max}$ separately on each
+orbit. Both reduce to sums of two one-digit extrema.
+If $S_{\min}/(D H_{\max})$ is at least the best ratio so far,
+the orbit cannot improve that value. Otherwise compare all $25$
+ratios by integer cross multiplication. In the calculation below only
+$64$ orbits required the latter step.
+
+\paragraph{Application to the width-eight table.}
+Set $\sigma=10^{14}$, $x_0=105720419841596/\sigma$ and
+$x_1=105720433237988/\sigma$. At $x_0$ and $D=2^{30}$ the scan gives
+\[
+ \rho=\frac{42187833794}{330375009031684096},
+ \qquad 1<\frac{x_1}{x_0}<\frac{1}{1-\rho}.
+\]
+The limiting ratio in this scan occurs at the arm codes
+$(10886,143985)$ with digits $(3,0)$. The change of price raises the
+certified threshold from $2259/8000$ to $1317/4664$, a gain of
+$3/4664000$. We also run the full local tests directly at $x_1$.
+Thus the relative calculation explains the choice of price but is
+unnecessary for verification of Theorem~\ref{thm:main}.

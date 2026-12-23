@@ -1,0 +1,66 @@
+\section{Constructing the five columns}\label{sec:build}
+
+For verification it suffices to obtain a table passing the two
+strict comparisons and one exhaustive local test. Here we describe
+how to reproduce the particular table using a smaller file.
+The six inputs in \code{inputs.json} total $225{,}675{,}025$ bytes.
+Their three parameter files have the same $t$ and $Z$.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+File & Operation & $\sigma x$ & Threshold\\
+\midrule
+\code{cell76d.json} & Decode auxiliary seed & $105714692801247$ & $2821/10000$\\
+\code{eq7m.json} & Construct five columns & $105720419841596$ & $2259/8000$\\
+\code{rad7m.json} & Verify final bound & $\finalprice$ & $\certnum/\certden$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The compressed file \code{flex76d.flex} contains group bounds.
+Decoding gives three bytes per group. The interval algorithm in
+\code{interval.cpp} uses these bounds and the first price to recover
+a signed four-byte seed per state. Its check uses the same prices
+with the storage field set to four. This auxiliary array differs from
+the potential published with the width-seven paper. A selector and a
+one-line schedule specify the remaining choices.
+
+\paragraph{Initialization.}
+At $x_0$ multiply the seed by $16$ and copy the result to each of
+the five columns. Apply ten simultaneous smoothing passes
+(\code{local5.cpp}, procedure \code{reduce}, mode one, cap $380$)
+to get a trial table $J$. Let $A_s(e;J)$ be the outward rounded
+upper numerator for $W_{\bar s}(e)$ at $D=2^{30}$.
+Form two vectors by taking the minimum over $e$ of $J_s(e)$ and
+of $J_s(e)-\lceil A_s(e;J)/D\rceil$, respectively.
+For each vector $v$ and each pair of rows $i<j$ exchanged by the swap,
+replace the entries by
+\[
+ v'_i=\left\lfloor\frac{v_i-v_j+64}{2}\right\rfloor,\qquad
+ v'_j=64-v'_i.
+\]
+Set a fixed entry to $32$. Denote the two resulting vectors by
+$\beta$ and $\eta$. Each has sum $64$ on a pair with multiplicity.
+
+\paragraph{Iteration.}
+Start at $F_s(e)=\beta_s$. Sweep the rows in order in blocks of at
+most $2^{23}$, updating a whole block simultaneously by
+\[
+ F_s(e)\ \leftarrow\
+ \max\{\beta_s,\ \eta_s+\lceil A_s(e;F)/D\rceil\}.
+\]
+The next block sees the updated entries. After each sweep numbered
+$a=300,435,570,705$ save $F^{(a)}$. After sweep $a+50$, replace $F$
+entrywise by $\max\{\beta,F+3(F-F^{(a)})\}$.
+Stop after sweep $779$. The schedule is a means of finding a table.
+There is no assumption that the iteration converges or that
+the output is a fixed point. Finally keep the entries unchanged and
+use $x_1$ as in Section~\ref{sec:price}.
+
+\paragraph{A small example.}
+The supplement also supplies a width-four instance with a width-three
+base. It certifies $691/2500$ using $7242$ oriented rows.
+The exact test on all $3669$ orbits gives the same rational minimum
+as a computation retaining only four, with
+$\lfloor 2^{48}m_*\rfloor=5020478209880538$.
+This example permits an inexpensive check of both the digit
+convention and the exclusion rule.

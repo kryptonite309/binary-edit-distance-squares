@@ -1,0 +1,2 @@
+index=968 minH=318824297 gap=5020478209880538 pairs=36 controls=4 passed
+'Grid91.F4.initial' depends on axioms: [propext, Grid91.F4.initial._native.native_decide.ax_1_1]

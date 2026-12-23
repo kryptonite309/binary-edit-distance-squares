@@ -1,0 +1,131 @@
+import R8Start
+import R8Part0
+import R8Part1
+import R8Part2
+import R8Part3
+import R8Part4
+import R8Part5
+import R8Part6
+import R8Part7
+import R8Part8
+import R8Part9
+import R8Part10
+import R8Part11
+import R8Part12
+import R8Part13
+import R8Part14
+import R8Part15
+import R8Part16
+import R8Part17
+import R8Part18
+import R8Part19
+import R8Part20
+import R8Part21
+import R8Part22
+import R8Part23
+import R8Part24
+import R8Part25
+import R8Part26
+import R8Part27
+import R8Part28
+import R8Part29
+import R8Part30
+import R8Part31
+import R8Part32
+import R8Part33
+import R8Part34
+import R8Part35
+import R8Part36
+import R8Part37
+import R8Part38
+import R8Part39
+import R8Part40
+import R8Part41
+import R8Part42
+import R8Part43
+import R8Part44
+import R8Part45
+import R8Part46
+import R8Part47
+import R8Part48
+import R8Part49
+import R8Part50
+import R8Part51
+import R8Part52
+import R8Part53
+import R8Part54
+import R8Part55
+import R8Part56
+import R8Part57
+import R8Part58
+import R8Part59
+import R8Part60
+import R8Part61
+import R8Part62
+import R8Part63
+import R8Part64
+import R8Part65
+import R8Part66
+import R8Part67
+import R8Part68
+import R8Part69
+import R8Part70
+import R8Part71
+import R8Part72
+import R8Part73
+import R8Part74
+import R8Part75
+import R8Part76
+import R8Part77
+import R8Part78
+import R8Part79
+import R8Part80
+import R8Part81
+import R8Part82
+import R8Part83
+import R8Part84
+import R8Part85
+import R8Part86
+import R8Part87
+import R8Part88
+import R8Part89
+import R8Part90
+import R8Part91
+import R8Part92
+import R8Part93
+import R8Part94
+import R8Part95
+import R8Part96
+import R8Part97
+import R8Part98
+import R8Part99
+import R8Part100
+import R8Part101
+import R8Part102
+import R8Part103
+import R8Part104
+import R8Part105
+import R8Part106
+import R8Part107
+import R8Part108
+import R8Part109
+import R8Part110
+import R8Part111
+import R8Part112
+import R8Part113
+import R8Part114
+
+
+namespace Grid91.R8
+open Tail
+set_option autoImplicit false
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 12000
+set_option pp.fullNames true
+set_option pp.privateNames true
+theorem coverage : k.Span 0 448333724 :=
+  (k.merge (k.merge (k.merge (k.merge (k.merge (k.merge part0 (k.merge part1 part2)) (k.merge (k.merge part3 part4) (k.merge part5 part6))) (k.merge (k.merge part7 (k.merge part8 part9)) (k.merge (k.merge part10 part11) (k.merge part12 part13)))) (k.merge (k.merge (k.merge part14 (k.merge part15 part16)) (k.merge (k.merge part17 part18) (k.merge part19 part20))) (k.merge (k.merge part21 (k.merge part22 part23)) (k.merge (k.merge part24 part25) (k.merge part26 part27))))) (k.merge (k.merge (k.merge (k.merge part28 (k.merge part29 part30)) (k.merge (k.merge part31 part32) (k.merge part33 part34))) (k.merge (k.merge part35 (k.merge part36 part37)) (k.merge (k.merge part38 part39) (k.merge part40 part41)))) (k.merge (k.merge (k.merge part42 (k.merge part43 part44)) (k.merge (k.merge part45 part46) (k.merge part47 part48))) (k.merge (k.merge (k.merge part49 part50) (k.merge part51 part52)) (k.merge (k.merge part53 part54) (k.merge part55 part56)))))) (k.merge (k.merge (k.merge (k.merge (k.merge part57 (k.merge part58 part59)) (k.merge (k.merge part60 part61) (k.merge part62 part63))) (k.merge (k.merge part64 (k.merge part65 part66)) (k.merge (k.merge part67 part68) (k.merge part69 part70)))) (k.merge (k.merge (k.merge part71 (k.merge part72 part73)) (k.merge (k.merge part74 part75) (k.merge part76 part77))) (k.merge (k.merge (k.merge part78 part79) (k.merge part80 part81)) (k.merge (k.merge part82 part83) (k.merge part84 part85))))) (k.merge (k.merge (k.merge (k.merge part86 (k.merge part87 part88)) (k.merge (k.merge part89 part90) (k.merge part91 part92))) (k.merge (k.merge part93 (k.merge part94 part95)) (k.merge (k.merge part96 part97) (k.merge part98 part99)))) (k.merge (k.merge (k.merge part100 (k.merge part101 part102)) (k.merge (k.merge part103 part104) (k.merge part105 part106))) (k.merge (k.merge (k.merge part107 part108) (k.merge part109 part110)) (k.merge (k.merge part111 part112) (k.merge part113 part114)))))))
+theorem lower : (1317 : ℝ) / 4664 < Edit91.C91 := reduce_bound initial coverage
+#print axioms lower
+#print axioms Edit91.converges
+end Grid91.R8

@@ -1,0 +1,64 @@
+\section{A signed inequality on complete layers}\label{sec:mass}
+Let $0<t<1<x$. A positive price $Z(A,h)$ uses only the letters of
+$A$ and $h$, is invariant under their simultaneous complement and
+satisfies $Z(A,0)Z(A,1)=1$. Fix an upper bound $K$ for all prices.
+For $P:\Sg_w\to\mathbb R$ define
+\begin{equation}\label{eq:HQ}
+ H(S)=P(S)+P(\sw S),\qquad
+ Q(S)=\max_{c\in\B}\frac{x}{2}\sum_{h=0}^1
+ Z(A,h)t^{\Delta_h}P(T_h(S,c_h)).
+\end{equation}
+Here $\Delta_h$ depends on $S,c_h$. Exchange of the two labels
+preserves the maximum, so either representative gives the same $Q$.
+
+\begin{theorem}\label{thm:criterion}
+Suppose $xtK<1$ and, for some $\epsilon>0$, every $S\in\Sg_w$ satisfies
+\begin{equation}\label{eq:test}
+ H(S)>0,\qquad H(S)-Q(S)-Q(\sw S)\ge\epsilon.
+\end{equation}
+Then $C_{91}\ge 2\log x/(-\log t)$. In particular $C_{91}>p/q$
+if $p,q$ are positive integers and $x^{2q}t^p>1$.
+\end{theorem}
+\begin{proof}
+Let $Z_i^X$ be the product of the prices of bits $w+1$ through $i$,
+using the preceding $w$ letters at each step. Start at $Z_w^X=1$,
+and define $Z_j^Y$ in the same way. For the true state $S_{ij}$ put
+\[
+ M_{ij}=x^{i+j}t^{d_{ij}}Z_i^XZ_j^Y,\quad
+ L_{ij}=\E[M_{ij}P(S_{ij})],\quad R_{ij}=\E[M_{ij}P(\sw S_{ij})].
+\]
+Conditional on the two prefixes, the next bit is fair and the actual
+pair $c$ belongs to $\B$. Thus the conditional expectation of the
+next first-direction product is at most $M_{ij}Q(S_{ij})$, even for
+negative values of $P$. Swapping gives the second direction. Taking
+expectations in \eqref{eq:test} yields
+\begin{equation}\label{eq:local}
+ \epsilon\E M_{ij}\le L_{ij}+R_{ij}-L_{i+1,j}-R_{i,j+1}.
+\end{equation}
+Sum over $i+j=m$ with $i,j\ge w$. On this layer put
+$D_m=\sum(L_{ij}+R_{ij})$, $A_m=\sum\E M_{ij}$,
+$B_m=L_{w,m-w}+R_{m-w,w}$. The shifted $L$ terms miss exactly the
+next layer's $i=w$ term. The shifted $R$ terms miss its $j=w$ term.
+Hence $\epsilon A_m+D_{m+1}\le D_m+B_{m+1}$. Neither component may
+be discarded separately. We have $D_m\ge0$ from $H>0$ and
+$D_{2w}=B_{2w}$. At $(w,k)$ and $(k,w)$, distance is at least $k-w$
+and only one string carries prices. Thus for $k\ge w$,
+\[
+ |B_{w+k}|\le |L_{w,k}|+|R_{k,w}|
+ \le 2\|P\|_\infty x^{2w}(xtK)^{k-w}.
+\]
+Summing the layer inequalities from $2w$ to $N$ gives
+\begin{equation}\label{eq:sum}
+ \epsilon\sum_{m=2w}^N A_m+D_{N+1}
+ \le\sum_{m=2w}^{N+1} B_m
+ \le 2\|P\|_\infty x^{2w}\sum_{r\ge0}(xtK)^r.
+\end{equation}
+The right side is finite since $xtK<1$. The entire last layer is
+nonnegative, so $\E M_{nn}\le A_{2n}$ is uniformly bounded for
+$n\ge w$. Conditional expectation of each
+log price is zero. Jensen's inequality gives
+$2n\log x+e_n\log t=\E\log M_{nn}\le\log\E M_{nn}$.
+Divide by $n$ and pass to the limit. Since $\log t<0$, this gives
+the stated lower bound. The last assertion follows by taking logs
+in the strict power test.
+\end{proof}

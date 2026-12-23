@@ -1,0 +1,64 @@
+\clearpage
+\section{Reproduction and scope}\label{sec:limits}
+
+From the computational supplement, run \code{python3 -IB verify.py small}
+to check the small instance and \code{python3 -IB verify.py inspect}
+to check file integrity, scalar inequalities and consistency of the
+recorded calculations. Full verification requires the reconstructed
+table. The instructions in the supplement distinguish reconstruction,
+exhaustive integer verification and optional exact minimization.
+
+\paragraph{Computational methods.}
+OpenAI Codex assisted in deriving the argument and generated
+and ran the search and verification code. These computations used the project
+price files, group bounds and schedules described above. The tests
+recompute the inequalities from integer data without using a model
+to judge any row.
+The original research run took $855.53$ seconds. On 22 December 2026
+a fresh extraction of the numerical package reproduced all three
+receipts byte for byte. GPU reconstruction on an RTX 5090 followed
+by both CPU checks and the short-word test took $815.47$ seconds.
+The exact minimum and repricing scans took another $176.03$ seconds.
+Both checks share the inputs and conventions. All runs were internal.
+We have no independent external verification to report.
+
+\paragraph{Formal scope.}
+\input{formal}
+
+\paragraph{Open questions.}
+The restriction to five columns and the use of independent minima
+may both cost slack. It would be useful to quantify how much is lost
+by forgetting the other digit. The monotonicity proved in
+Section~\ref{sec:structure} alone does not show whether increasing
+the window can recover the true constant. Different letter laws or costs would
+require a new analysis of the prices and incoming increments.
+
+\pdfbookmark[1]{Data availability}{datanote}
+\section*{Data availability}
+The \href{https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v1.0}{public version 1.0}
+contains the width-seven paper, computational supplement, potential
+and formal dependency records. The separate width-eight supplement
+contains inputs, reconstruction and verification
+code, a small instance and expected outputs. The expanded table is
+regenerated locally. The Lean replay uses the same keys and five columns.
+
+\pdfbookmark[1]{Statement on the use of AI tools}{ainote}
+\section*{Statement on the use of AI tools}
+During the preparation of this work, the author used ChatGPT as an
+assistive tool to explore proof strategies and intermediate
+arguments, generate Lean~4 formalization and arithmetic verification
+scripts, assist with literature comparison, and aid in \LaTeX{}
+drafting and editing. The author directed the project.
+For this study, the assistance included developing and running
+the parameter search and certificate checkers with OpenAI Codex.
+The computational replays are internal checks. No independent
+external replication is claimed.
+
+\clearpage
+\pdfbookmark[1]{References}{reflist}
+\begingroup
+\normalsize
+\raggedright
+\bibliographystyle{cpclike}
+\bibliography{references}
+\endgroup

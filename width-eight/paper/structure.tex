@@ -1,0 +1,56 @@
+\section{What changing the window can prove}\label{sec:structure}
+
+For fixed prices and scalars the inequalities are a finite feasibility
+problem. Let $F_c(S)$ be the expression inside the maximum in
+\eqref{eq:HQ}. For a given $S$, require $H(S)>0$ and
+\[
+ H(S)-F_c(S)-F_{c'}(\sw S)>0\qquad(c,c'\in\B).
+\]
+There are $49$ choices of the pair. The two maxima are independent,
+so these inequalities are equivalent to \eqref{eq:test} for some
+common $\epsilon>0$ by finiteness. Both kinds of strict inequality
+can be scaled to have right-hand side one. With rational input,
+any strictly feasible real table can first be approximated by
+rationals, by continuity of finitely many linear forms, and then
+scaled to an integer table. This observation separates discovery of
+a potential from verification of its values.
+
+\begin{proposition}\label{prop:lift}
+If a certificate exists at width $w$, its $x,t,K$ and slack
+$\epsilon$ are feasible at width $w+1$ whenever the new price is allowed
+to ignore the additional past bit.
+\end{proposition}
+\begin{proof}
+Let $\pi$ delete the oldest letter and last cost on each arm.
+Taking the south-east $w$ by $w$ subsquare and applying
+Lemma~\ref{lem:states} shows that $\pi$ maps into $\Sg_w$.
+It commutes with swapping and complement normalization.
+Use $P'=P\circ\pi$ and the old price.
+
+For an extension of a width-$(w+1)$ state, advance once from the
+outer cut to the width-$w$ cut. The new initial pair there is
+\[
+ c'_h=l_w-b_w=\min\{1,\ f+c_h+1,\ f+\ind{h\ne y_{w+1}}\},
+ \qquad f=b_{w+1}-b_w .
+\]
+Each $c'_h$ is in $\{-1,0,1\}$ by the adjacent difference bound.
+The three arguments of the minimum change by at most one when $h$
+changes, using $|c_0-c_1|\le1$. Hence $c'\in\B$. The remaining
+recursion agrees exactly with the narrow one, with the same
+$\Delta_h$ and the same projected successor. Thus
+$Q'(S)\le Q(\pi S)$, and the same holds after swapping.
+The aggregate is unchanged, proving the claim.
+\end{proof}
+
+For each $w$ let $\lambda_w$ be the supremum of the certified log
+ratios over all such data with prices using at most $w$ past letters,
+including zero as a fallback bound. Then
+\[
+ 0\le\lambda_w\le\lambda_{w+1}\le C_{91}.
+\]
+In particular the suprema have a limit. This does not identify that
+limit with $C_{91}$. The relaxation allows incoming edges that need
+not come from any two words and maximizes independently at distinct
+cells. Showing that these losses disappear would require a further
+argument. Strict improvement at every width and a rate of convergence
+also remain open here.

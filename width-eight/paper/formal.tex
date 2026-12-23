@@ -1,0 +1,10 @@
+The Lean~4.36.0 proof of Theorem~\ref{thm:main},
+\code{Grid91.R8.lower}, connects the five-column test with the
+limit of the normalized means. Its general implication uses only
+the three standard axioms. The instance adds $116$ native decisions,
+one for initialization and prices and $115$ for intervals covering
+all $448{,}333{,}724$ rows. These require trust in compilation and
+execution. Lean rounds signed products upwards at scale $2^{48}$.
+It checks the resulting bound, without certifying the search or the
+reported minimum slack. The earlier width-seven record in
+\cite{squarepaper} uses a different table and $92$ native decisions.

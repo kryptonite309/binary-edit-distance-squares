@@ -1,0 +1,113 @@
+\let\kernelDocument\document
+\makeatletter\let\kernelOutput\@outputpage\makeatother
+\RequirePackage{xcolor}
+\documentclass[nodoi,nocopyright]{cpc}
+\let\document\kernelDocument
+\makeatletter\let\@outputpage\kernelOutput\makeatother
+\hoffset=0pt\voffset=0pt
+\usepackage[a4paper,textwidth=414pt,textheight=675pt,headheight=17pt,headsep=16pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\usepackage[hidelinks,pdftitle={Signed potentials and five-column certificates for random binary edit distance},pdfauthor={Jiarui Xu}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+% Suppress production furniture in a manuscript under preparation.
+\makeatletter
+\let\ps@myplain\ps@empty
+\makeatother
+\definecolor{ink}{gray}{0.06}
+\definecolor{steel}{gray}{0.18}
+\definecolor{linkblue}{gray}{0.10}
+\definecolor{bluegray}{gray}{0.56}
+\definecolor{shadecolor}{gray}{0.935}
+\linespread{1.055}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\ed}{\operatorname{ed}}
+\newcommand{\sw}[1]{{#1}^{\mathrm{op}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\input{instance}
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{2}
+\renewcommand{\paragraph}[1]{\par\addvspace{7pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\mscxx
+\raggedbottom
+\begin{document}
+\lefttitle{J. Xu \enspace $\cdot$ \enspace Working paper}
+\righttitle{Signed potentials for binary edit distance}
+\papertitle{Working paper \enspace $\cdot$ \enspace 23 December 2026}
+\title{Signed potentials and five-column certificates for random binary edit distance}
+\begin{authgrp}
+\author{Jiarui Xu\textsuperscript{*}}
+\affiliation{Version 2.0}
+\end{authgrp}
+\begin{abstract}
+Let $C_{91}$ be the limiting expected edit distance per letter of two
+independent uniform binary strings of equal length, with unit costs.
+We prove $C_{91}>\certnum/\certden$ by a computer-assisted argument.
+Two signed potentials on the outgoing edges of a square in the
+distance matrix control the growth of a weighted sum over all prefixes.
+Only the sum of the two values must be positive.
+We represent an extra letter and its boundary increment by five values
+per oriented state of a smaller square. This gives a width-eight
+inequality on a width-seven state space. We also show how to
+increase the exponential weight using a certified relative slack.
+Two integer calculations verify the final table.
+\end{abstract}
+\begin{keywords}
+Edit distance, random words, dynamic programming, computer-assisted proof
+\end{keywords}
+\begin{msc}60C05, 68R15\end{msc}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Unrefereed working paper. Numerical version \certedition.
+The last section describes the verification scope and the use of AI tools.}
+\endgroup
+
+\section{Introduction}\label{sec:intro}
+Let $X$ and $Y$ be independent sequences of independent fair bits.
+Inserting, deleting or substituting one letter costs one.
+Write $d_{ij}=\ed(X_{1:i},Y_{1:j})$ and $e_n=\E d_{nn}$.
+Concatenation of two blockwise edit scripts gives
+$e_{m+n}\le e_m+e_n$. The subadditive lemma therefore gives
+\[
+ C_{91}=\lim_{n\to\infty}\frac{e_n}{n}
+       =\inf_{n\ge1}\frac{e_n}{n}.
+\]
+The notation follows Problem 91a in the public bounds table~\cite{table}.
+Every finite mean per letter gives an upper bound. A lower bound must
+control arbitrarily long strings.
+\begin{theorem}\label{thm:main}
+For this unit-cost binary model,
+$\displaystyle C_{91}>\frac{\certnum}{\certden}\approx0.2823756432$.
+\end{theorem}
+Our starting point is the width-seven working paper~\cite{squarepaper},
+which proved $C_{91}>2821/10000$. We include its signed inequality
+and proof to specify exactly what must be verified. The new step is
+to let an oriented potential depend on one more digit without
+enumerating all enlarged squares. Five values suffice for a useful
+restricted family. We describe how to construct and check these values,
+and how to reuse the same integer table at a higher price.
+
+The proof weights each prefix pair by an exponential of its distance
+and a product of prices on the letters. The logarithm of each price has
+conditional mean zero. The local inequality makes the expected
+weights summable over the quadrant. Jensen's inequality on the diagonal
+then gives the lower bound. The role of the second orientation is to
+allow both directions of extension to be charged at every prefix pair.
+
+\clearpage
+\input{context}
+\input{square}
+\input{mass}
+\input{structure}
+\input{columns}
+\input{pricing}
+\input{verification}
+\input{numbers}
+\input{certificate}
+\input{end}
+\end{document}

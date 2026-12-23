@@ -1,0 +1,61 @@
+\section{Relation to earlier bounds}\label{sec:context}
+
+\paragraph{Distance matrices.}
+The prefix recurrence is the classical one of Wagner and
+Fischer~\cite{WF}. Masek and Paterson~\cite{MP} already computed the
+output of a block from strings and differences along the incoming
+edges. Both ingredients are important here. We use \emph{all}
+locally admissible input edges to give a finite superset of the states
+that can occur in the random problem. We then test an inequality on
+that superset.
+
+\paragraph{Upper bounds and local potentials.}
+Bilardi and Schimd~\cite[Tables 7 and 8]{BS} give finite-length and
+counting bounds, including the binary upper bound $0.36932$ at length
+24. Rosenfeld~\cite{Rosenfeld} obtains $0.315514$ from a recursive
+comparison of expected costs. A particularly close precedent for the
+state representation is the moving L-shaped boundary in the upper
+bound of Kirschenman~\cite{Kir}. Relative costs and recent bits support
+a Bellman inequality along a policy that advances a stream. Iqbal~\cite{Iq}
+allows simultaneous advances as well. Du~\cite{Du} gives a formalized
+upper bound with a width-four band and a potential certificate.
+The public table lists $0.31122$ for Du and a starred $0.2993752$
+for Iqbal. We cite these reports for comparison. We have not checked
+their numerical certificates.
+
+Our lower bound uses a different implication from local to global.
+At every cell we consider both possible directions of extension of the
+\emph{actual} distance matrix. We neither advance a selected stream
+nor replace an unknown distance by the cost of a restricted alignment.
+The two directional values may have opposite signs. Their sum controls
+a whole layer of the grid.
+
+\paragraph{Lower bounds by alignments.}
+Jack~\cite{Jack} counts canonical optimal alignments.
+Pinho~\cite{Pinho} uses forbidden words and Walsh statistics.
+Kawane~\cite{Kawane} and Xu~\cite{Xu} use finite frontiers to constrain
+competing alignments. We retain the use of multiplicative prices on
+individual inputs from this line of work. The public width-six
+certificate of Xu gives $C_{91}>0.27503791$. Tiruviluamala~\cite{Tir},
+Wright~\cite{Wright} and Tiruviluamala~\cite{TirFour} refine the bound
+using further constraints on gaps. The last report states a strict
+bound at $0.2750379154630848$.
+
+For comparison, Xu's public computation counts $986{,}095{,}236$
+frontier states for an alignment automaton. Our count concerns ordered
+pairs of distance profiles after simultaneous bit complement. These
+are different objects with different transitions. Neither a running
+time comparison nor an asymptotic improvement follows from their
+counts. No previous numerical bound, frontier table, formalization
+or rule for resolving ties is assumed below.
+
+\paragraph{Relation to the public draft.}
+The width-seven calculation of~\cite{squarepaper} appears in
+the public table as a starred lower bound~\cite{table}. This records
+a contribution awaiting verification. The certificate there assigns
+one integer to each oriented state. Sections~\ref{sec:square}--\ref{sec:structure}
+recall its method. Section~\ref{sec:columns} introduces the five-column
+extension and Section~\ref{sec:price} studies how much the exponential
+weight can be increased for a fixed table. We verify the resulting
+inequalities at the final price, so the proof is independent of the
+search procedure.

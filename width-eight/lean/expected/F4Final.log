@@ -1,0 +1,6 @@
+'Grid91.F4.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Grid91.F4.checked0._native.native_decide.ax_1_1,
+ Grid91.F4.initial._native.native_decide.ax_1_1]
+'Edit91.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
